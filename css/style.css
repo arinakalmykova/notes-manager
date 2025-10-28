@@ -1,0 +1,75 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lexend+Deca:wght@100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+body{
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family:  'Montserrat', Times, serif;
+}
+
+h1{
+    font-weight: 800;
+    font-size: 32px;
+}
+
+.main-container{
+    margin-right: 200px;
+    margin-left: 200px;
+    display: flex;
+    flex-direction: column;
+    margin-top: 50px;
+}
+
+.menu{
+    display: flex;
+    flex-direction: row;
+    gap: 30px;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.menu_search{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;    
+    width: 100%;
+    justify-content: space-between;
+    
+}
+
+#search{
+    flex: 1;
+    padding: 20px 10px;
+    height: 10px;
+    border: solid 1px #000000;
+    border-radius: 50px;
+}
+    
+.menu_add{
+    padding: 20px 20px;
+    width: 10px;
+    height: 10px;
+    border: solid 1px #000000;
+    border-radius: 50px;
+    align-items: center;
+    justify-content: center;
+    display: flex;
+    flex-direction: row;
+}
+
+.logo {
+    width:10% ;
+}
+
+.menu_search svg {
+    margin-right:10px;
+    width: 25px;  
+    height: 25px; 
+
+}
+
+.menu_add-icon{
+    width: 55px;  
+    height: 55px; 
+}

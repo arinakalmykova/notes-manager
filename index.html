@@ -11,16 +11,16 @@
         <section class="menu">
             <img src="images/logo.png" alt="logo" class="logo">
             <div class="menu_search">
-            <svg class="menu_search-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <path d="M16.67 16.64L21 21M19 11a8 8 0 1 1-8-8 8 8 0 0 1 8 8Z"
-        stroke="black"
-        stroke-width="2"
-        stroke-linecap="round"
-        stroke-linejoin="round"/>
-</svg>
-
+                <input id="search">
+                <svg class="menu_search-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M16.67 16.64L21 21M19 11a8 8 0 1 1-8-8 8 8 0 0 1 8 8Z"
+                        stroke="black"
+                        stroke-width="2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"/>
+                </svg>
             </div>
-            <div class="menu_add">
+            <div class="menu_add" id="add-btn">
 <svg class="menu_add-icon" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
   <path d="M56 52v4H22l5-4h29Zm-8-44c1.6 0 2.5.1 4.8 2 2.3 1.9 2.7 3.4 2.8 5.1.1 1.8-.5 4-2.2 5.7L21.8 52.7c-.5.5-.6.5-1 .6l-10.2 2.6c-1.5.3-2.9-1-2.6-2.6l2.6-10.2c.1-.3.1-.5.6-1C22 31.4 32.5 20.5 43.4 10c1.4-1.3 3.5-2 5-2Zm-32.4 35.2-1.5 1.5-1.6 6.3 6.3-1.6 1.5-1.5-4.7-4.7Zm30.2-20.6-4.8-4.8L18.4 39.8l4.7 4.7c7.6-7.4 15.2-14.8 22.6-22.5Zm2.8-2.9c.6-.6 1.2-1.3 1.8-1.9 1.7-1.8.4-5.5-2.3-5.6h-.2c-.9 0-1.7.4-2.3 1l-1.8 1.8 4.8 4.7Z" fill="black"/>
 </svg>
@@ -29,16 +29,20 @@
         </section>
         <h1>Заметки</h1>
         <section class="notes">
-            <div class="notes_container">
+            <div class="notes_container" id="notes-container">
 
             </div>
         </section>
-        <form action="" method="POST">
+        <form action="" method="POST" id = "note-add-form" style="display:block;">
             <h1>Новая заметка</h1>
             <label for="title">Заголовок</label>
-            <input type="text" name="title">
+            <input type="text" name="title" id="title">
+            <div id="error-title"></div>
             <label for="content">Содержание</label>
-            <input type="text" name="content">
+            <input type="text" name="content" id="content">
+            <div id="error-content"></div>
+            <button type="submit">Добавить заметку</button>
+            <div id="success"></div>
         </form>
     </div>
 </body>

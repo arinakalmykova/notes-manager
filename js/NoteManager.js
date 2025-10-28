@@ -1,6 +1,6 @@
 import {Note} from './Note.js';
 
-class NoteManager{
+export class NoteManager{
     
     constructor()
     {
@@ -23,15 +23,14 @@ class NoteManager{
         localStorage.setItem(id,JSON.stringify(data));
     }
 
-    addNote(title,content)
+    addNote(note)
     {
         let id = Date.now();
         const createdAt = new Date();
-        let note = new Note(id,title,content,createdAt,false);
-        this.notes.push(note);
-        this.saveToStorage(id,note.toJSON());
-
-        this.emit('addNote',note);
+        let noteElem = new Note(id,note.title,note.content,createdAt,false);
+        this.notes.push(noteElem);
+        this.saveToStorage(id,noteElem.toJSON());
+        this.emit('addNote',noteElem);
     }
 
     deleteNote(note)
@@ -53,13 +52,15 @@ class NoteManager{
 
     searchNotes(query)
     {
+        let notesSearch = [];
         for(let i=0;i<this.notes.length;i++){
             let note = this.notes[i];
             if ( note.title.toLowerCase().includes(query.toLowerCase()) || 
                 note.content.toLowerCase().includes(query.toLowerCase())){
-                return note;
+                notesSearch.push(note);
             }
         }
+        return notesSearch;
     }
 
     filterNotes(filter)
