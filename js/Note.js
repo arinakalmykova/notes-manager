@@ -9,7 +9,13 @@ export class Note {
     }
 
     toJSON(){
-        return JSON.stringify(this);
+        return {
+            id: this.id,
+            title: this.title,
+            content: this.content,
+            createdAt: this.createdAt,
+            isPinned: this.isPinned
+        };
     }
 
     static fromJSON(data){

@@ -33,11 +33,12 @@ export class NoteManager{
         this.emit('addNote',noteElem);
     }
 
-    deleteNote(note)
+    deleteNote(id)
     {
-        this.notes.filter(elem=> elem.id != note.id);
-        this.removeStorage(note.id);
-        this.emit('deleteNote',note);
+        id = Number(id);
+        this.notes = this.notes.filter(elem => elem.id != id);
+        this.removeStorage(id);
+        this.emit('deleteNote',id);
     }
 
     removeStorage(id)
@@ -66,7 +67,7 @@ export class NoteManager{
     filterNotes(filter)
     {
         if (filter === 'pinned'){
-            return this.notes.filter(elem => elem.isPinned === true);
+            return this.notes.filter(elem => elem.isPinned);
         }
         return this.notes;
     }
@@ -85,15 +86,15 @@ export class NoteManager{
         
     }
 
-    togglePin(id)
-    {
-        let note = this.notes.find (el => el.id === id);
+    togglePin(id) {
+        id = Number(id);
+        const note = this.notes.find(el => el.id === id);
         if (!note) throw new Error("Ошибка! запись не найдена!");
-        else {
-            note.isPinned = !note.isPinned;
-            this.emit('isToogled',note);
-        }
+        note.isPinned = !note.isPinned;
+        this.saveToStorage(id,note);
+        this.emit('togglePin', note);
     }
+
 
     on(eventName,callback)
     {
