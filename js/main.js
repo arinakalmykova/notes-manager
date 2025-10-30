@@ -1,8 +1,10 @@
 import {NoteUI} from './NoteUI.js';
+import {NoteManager} from './Notemanager.js';
 
-
-document.addEventListener('DOMContentLoaded', () => {
-    const ui = new NoteUI();
+document.addEventListener('DOMContentLoaded', async() => {
+    const manager = new NoteManager(); 
+    const ui = new NoteUI(manager);
+    await manager.loadFromServer();
     ui.renderNotes();
 
     const container = document.getElementById('notes-container');

@@ -1,9 +1,16 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Lexend+Deca:wght@100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
 
+:root{
+    --white-color: #ffffff;
+    --black-color:#000000;
+    --grey-color:rgb(248, 248, 248);
+}
+
 body{
     box-sizing: border-box;
     margin: 0;
     padding: 0;
+    border: none;
     font-family:  'Montserrat', Times, serif;
 }
 
@@ -28,7 +35,7 @@ h1{
 .notes_note{
     padding: 40px;
     border-radius: 15px;
-    background-color: rgb(248, 248, 248);
+    background-color: var(--grey-color);
     display: flex;
     flex-direction: row;
     justify-content: space-between;
@@ -76,7 +83,7 @@ h1{
     padding: 20px 20px;
     width: 15px;
     height: 15px;
-    border: solid 1px #000000;
+    border: solid 1px var(--black-color);
     border-radius: 50px;
     align-items: center;
     justify-content: center;
@@ -85,11 +92,11 @@ h1{
     cursor: pointer;
 }
 
-#btn{
+.btn{
     padding: 20px 20px;
     width: 15px;
     height: 15px;
-    border: solid 1px #000000;
+    border: solid 1px var(--black-color);
     border-radius: 50px;
     align-items: center;
     justify-content: center;
@@ -107,8 +114,8 @@ h1{
 }
 
 .logo {
-    max-width: 150px; /* максимальная ширина логотипа на больших экранах */
-    width: 100%;       /* подстраивается под контейнер */
+    max-width: 150px;
+    width: 100%;
     height: auto; 
 }
 
@@ -138,7 +145,7 @@ h1{
 }
 
 .modal-content {
-  background-color: #fff;
+  background-color: var(--white-color);
   margin: 10vh auto;
   padding: 40px;
   border-radius: 20px;
@@ -160,7 +167,7 @@ h1{
 #submit-btn{
     padding: 10px;
     border-radius: 10px;
-    background-color: #fff;
+    background-color: var(--white-color);
 }
 
 input{

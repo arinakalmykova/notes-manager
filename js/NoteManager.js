@@ -1,4 +1,5 @@
 import {Note} from './Note.js';
+import {NoteAPI} from './NoteAPI.js';
 
 export class NoteManager{
     
@@ -6,44 +7,51 @@ export class NoteManager{
     {
         this.notes=[];
         this.events ={};
-        this._loadFromStorage();
     }
 
-    _loadFromStorage()
+    async loadFromServer()
     {
-        for(let i=0;i<localStorage.length;i++){
-            const key = localStorage.key(i);
-            const elem = localStorage.getItem(key);
-            this.notes.push(Note.fromJSON(elem));
-        }
+        this.notes = await NoteAPI.getAllNotes();
     }
 
-    saveToStorage(id,data)
+    async saveToServer(note)
     {
-        localStorage.setItem(id,JSON.stringify(data));
+        return await NoteAPI.createNote(note);
     }
 
-    addNote(note)
+    async removeFromServer(id)
     {
-        let id = Date.now();
-        const createdAt = new Date();
-        let noteElem = new Note(id,note.title,note.content,createdAt,false);
+        await NoteAPI.deleteNote(id);
+    }
+
+    async updateToServer(id,updates)
+    {
+        await NoteAPI.updateNote(id,updates);
+    }
+
+    async addNote(note)
+    {
+        const noteData = {
+            title: note.title,
+            content: note.content,
+            isPinned: false,
+            createdAt: new Date()
+        };
+
+        const saved = await this.saveToServer(noteData);
+        if (!saved) return;
+
+        const noteElem = new Note(saved.id, saved.title, saved.content, new Date(saved.createdAt), saved.isPinned);
+
         this.notes.push(noteElem);
-        this.saveToStorage(id,noteElem.toJSON());
-        this.emit('addNote',noteElem);
+        this.emit('addNote', noteElem);
     }
 
-    deleteNote(id)
+    async deleteNote(id)
     {
-        id = Number(id);
-        this.notes = this.notes.filter(elem => elem.id != id);
-        this.removeStorage(id);
+        this.notes =  this.getNoteById(id);
+        await this.removeFromServer(id);
         this.emit('deleteNote',id);
-    }
-
-    removeStorage(id)
-    {
-        localStorage.removeItem(id);
     }
 
     showAllNotes()
@@ -72,29 +80,39 @@ export class NoteManager{
         return this.notes;
     }
 
-    updateNote(id, updates)
+    async updateNote(id, updates)
     {
-        let note = this.notes.find (el => el.id === id);
+        let note = this.getNoteById(id);
         if (!note) throw new Error("Ошибка! запись не найдена!");
         else {
-            if (updates.title !== undefined) note.title=updates.title;
-            if (updates.content !== undefined) note.content=updates.content;
-            if (updates.isPinned !== undefined) note.isPinned=updates.isPinned;
-            this.saveToStorage(id,note);
+            if (updates.title !== undefined && updates.content !== undefined && updates.isPinned !== undefined) {
+                Object.assign(note,updates)
+            } 
+            await this.updateToServer(id,updates)
             this.emit("updateNote",note);
         }
-        
     }
 
-    togglePin(id) {
-        id = Number(id);
-        const note = this.notes.find(el => el.id === id);
+    async togglePin(id) {
+        const note = this.getNoteById(id);
         if (!note) throw new Error("Ошибка! запись не найдена!");
         note.isPinned = !note.isPinned;
-        this.saveToStorage(id,note);
+        const noteData = {
+            title: note.title,
+            content: note.content,
+            isPinned: note.isPinned,
+            createdAt: note.createdAt
+        };
+
+        await this.updateToServer(id, noteData);
         this.emit('togglePin', note);
     }
 
+    getNoteById(id) {
+        const note = this.notes.find(el => el.id === id);
+        if (!note) throw new Error("Ошибка! запись не найдена!");
+        return note;
+    }
 
     on(eventName,callback)
     {
