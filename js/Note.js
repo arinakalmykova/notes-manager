@@ -18,15 +18,6 @@ export class Note {
         };
     }
 
-    static fromJSON(data){
-        let obj = JSON.parse(data);
-        return new Note(obj.id,obj.title,obj.content,obj.createdAt,obj.isPinned)
-    }
-
-    get CreatedAt(){
-        return this.createdAt;
-    }
-
     set isPinned(value){
         this.isPinned=value;
     }
