@@ -129,6 +129,17 @@ notes-manager/
 * 🔜 Анимации при добавлении и удалении
 
 ---
+## Результат
+![Фильтр](/public/images/filter.png)
+---
+![Изменение](/public/images/change.png)
+---
+![Главная](/public/images/main.png)
+---
+![Добавить новое](/public/images/add.png)
+---
+![Поиск](/public/images/search.png)
+---
 
 ## 👩‍💻 Автор
 
